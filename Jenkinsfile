@@ -1,11 +1,13 @@
 pipeline {
-    agent any
+    agent { label 'test-node' }
 
     stages {
-        stage('Pull Repository') {
+        stage('Deploy to Test Server') {
             steps {
-                sh 'mkdir -p workspace-output'
-                sh 'cp -r * workspace-output/ || true'
+                sh '''
+                mkdir -p /tmp/test-deployment
+                cp -r . /tmp/test-deployment/
+                '''
             }
         }
     }
