@@ -12,3 +12,8 @@ pipeline {
         }
     }
 }
+post {
+    success {
+        build job: 'Push-to-Prod'
+    }
+}
