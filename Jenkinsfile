@@ -1,11 +1,13 @@
 pipeline {
-    agent any
+    agent { label 'prod-node' }
 
     stages {
-        stage('Pull Repository') {
+        stage('Deploy to Prod Server') {
             steps {
-                sh 'mkdir -p workspace-output'
-                sh 'cp -r * workspace-output/ || true'
+                sh '''
+                mkdir -p /tmp/prod-deployment
+                cp -r . /tmp/prod-deployment/
+                '''
             }
         }
     }
