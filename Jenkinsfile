@@ -11,9 +11,10 @@ pipeline {
             }
         }
     }
-}
-post {
-    success {
-        build job: 'Push-to-Prod'
+
+    post {
+        success {
+            build job: 'Push-to-Prod'
+        }
     }
 }
